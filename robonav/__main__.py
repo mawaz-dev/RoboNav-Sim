@@ -2,6 +2,7 @@
 import argparse
 import json
 from robonav.grid import InvalidMap, load_map
+from robonav.planner import compare, plan
 
 
 def main(argv=None):
@@ -9,12 +10,25 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     inspect = commands.add_parser("inspect", help="Validate and summarize a map.")
     inspect.add_argument("map")
+    path = commands.add_parser("plan", help="Compute a route with BFS, Dijkstra or A*.")
+    path.add_argument("map")
+    path.add_argument("--algorithm", choices=("bfs","dijkstra","astar"), default="astar")
+    bench = commands.add_parser("compare", help="Compare all three planners.")
+    bench.add_argument("map")
     args = parser.parse_args(argv)
     try:
         grid = load_map(args.map)
     except InvalidMap as exc:
         parser.error(str(exc))
-    print(json.dumps(grid.summary(), indent=2))
+    if args.command == "inspect":
+        result = grid.summary()
+    elif args.command == "compare":
+        result = compare(grid)
+    else:
+        planned = plan(grid,args.algorithm)
+        print(json.dumps(planned.to_dict(),indent=2))
+        return 0 if planned.found else 1
+    print(json.dumps(result, indent=2))
     return 0
 
 

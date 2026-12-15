@@ -25,3 +25,15 @@ not measured physical dynamics.
 
 See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md),
 and [progress](docs/portfolio-progress.md).
+
+## Patch 02 — Plan and compare
+
+```sh
+python -m robonav plan maps/demo.txt --algorithm astar
+python -m robonav compare maps/demo.txt
+```
+
+BFS minimizes the number of steps, whereas Dijkstra and A* minimize terrain
+cost. A* uses a Manhattan distance lower bound (each transition costs at
+least 1). The CLI emits route coordinates, cost and expanded-cell count;
+an unreachable route is explicitly reported with exit code 1.
