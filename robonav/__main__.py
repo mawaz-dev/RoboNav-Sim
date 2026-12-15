@@ -15,6 +15,10 @@ def main(argv=None):
     path.add_argument("--algorithm", choices=("bfs","dijkstra","astar"), default="astar")
     bench = commands.add_parser("compare", help="Compare all three planners.")
     bench.add_argument("map")
+    play = commands.add_parser("simulate", help="Run and export a validated route playback.")
+    play.add_argument("map")
+    play.add_argument("--algorithm",choices=("bfs","dijkstra","astar"),default="astar")
+    play.add_argument("--output",required=True)
     args = parser.parse_args(argv)
     try:
         grid = load_map(args.map)
@@ -24,6 +28,14 @@ def main(argv=None):
         result = grid.summary()
     elif args.command == "compare":
         result = compare(grid)
+    elif args.command == "simulate":
+        from robonav.render import export_playback
+        planned=plan(grid,args.algorithm)
+        if not planned.found:
+            print(json.dumps(planned.to_dict(),indent=2))
+            return 1
+        trace=export_playback(grid,planned,args.output)
+        result={"found":True,"steps":trace["states"][-1]["step"],"cost":planned.cost,"output":args.output}
     else:
         planned = plan(grid,args.algorithm)
         print(json.dumps(planned.to_dict(),indent=2))

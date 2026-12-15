@@ -37,3 +37,20 @@ BFS minimizes the number of steps, whereas Dijkstra and A* minimize terrain
 cost. A* uses a Manhattan distance lower bound (each transition costs at
 least 1). The CLI emits route coordinates, cost and expanded-cell count;
 an unreachable route is explicitly reported with exit code 1.
+
+## Patch 03 — Run a real simulation
+
+```sh
+python -m robonav simulate maps/demo.txt --algorithm astar --output artifacts/demo
+```
+
+The simulator checks each planned movement against the grid, accumulates
+terrain cost and generates a JSON state trace, a final PNG and an animated
+GIF replay. The committed video is encoded from the actual generated
+frames; it is a discrete simulation, not physical robot footage.
+
+![Actual A* simulation output](docs/media/demo-route.png)
+
+[Watch the route playback (MP4)](docs/media/demo-route.mp4) ·
+[Full recorded state trace](docs/media/demo-trace.json) ·
+[Demo reproduction instructions](docs/demo.md).
