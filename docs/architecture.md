@@ -14,3 +14,13 @@ obstacle; entering a regular cell costs 1 and entering higher-cost terrain
 costs 3. The start is not charged. This is a discrete research abstraction:
 it does not model robot geometry, dynamics, localization uncertainty or
 hardware safety. Resource limits bound map dimensions and file input.
+
+## Weighted search
+
+BFS uses a FIFO frontier and first-discovery parents. Dijkstra uses a
+priority queue keyed by accumulated cost. A* uses accumulated cost plus
+Manhattan distance; with cardinal movement and minimum transition cost 1,
+that heuristic is consistent and admissible. Stale priority entries are
+ignored, routes are reconstructed from parent pointers, and costs are
+verified by traversing the route. Expanded counts include the goal.
+Deterministic neighbor order and tie-breaking make results reproducible.
