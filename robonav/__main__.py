@@ -36,6 +36,12 @@ def main(argv=None):
     dynamic.add_argument("--algorithm", choices=("bfs", "dijkstra", "astar"), default="astar")
     dynamic.add_argument("--max-ticks", type=int, default=256)
     dynamic.add_argument("--output", required=True)
+    sensory = commands.add_parser("sensor", help="Explore with limited-range sensing.")
+    sensory.add_argument("map")
+    sensory.add_argument("--radius", type=int, default=2)
+    sensory.add_argument("--max-ticks", type=int, default=256)
+    sensory.add_argument("--algorithm", choices=("bfs", "dijkstra", "astar"), default="astar")
+    sensory.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     if args.command == "generate":
         try:
@@ -54,6 +60,17 @@ def main(argv=None):
         grid = load_map(args.map)
     except InvalidMap as exc:
         parser.error(str(exc))
+    if args.command == "sensor":
+        from robonav.sensor import run_sensor
+        from robonav.sensor_render import export_sensor
+        try:
+            trace = run_sensor(grid, radius=args.radius, algorithm=args.algorithm,
+                               max_ticks=args.max_ticks)
+            export_sensor(trace, args.output)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps({k: v for k, v in trace.items() if k not in ("map", "records")}, indent=2))
+        return 0 if trace["status"] == "reached_goal" else 1
     if args.command == "dynamic":
         from robonav.dynamic import load_events, run_dynamic
         try:

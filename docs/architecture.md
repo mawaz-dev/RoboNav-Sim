@@ -41,3 +41,22 @@ flowchart LR
 The overlay retains original terrain for obstacle removal. The runner
 reuses the plan until a scheduled change, replans from the current
 position, and validates each next movement against the updated grid.
+
+## Partial observability
+
+```mermaid
+flowchart LR
+    Truth[Static ground truth] --> Rays[Limited cardinal rays]
+    Rays --> Memory[Accumulated observations]
+    Memory --> Belief[Optimistic belief grid]
+    Belief --> Planner[Graph search]
+    Planner --> Verify[Check adjacent sensed cell and truth]
+    Verify --> Pos[New robot position]
+    Pos --> Rays
+    Memory --> Replay[Belief replay and JSON trace]
+    Pos --> Replay
+```
+
+The planner only sees dimensions, endpoints and accumulated tile
+observations. The simulator owns the separate ground truth. Rendering
+reconstructs the observation map from trace deltas so unknown tiles stay hidden.
