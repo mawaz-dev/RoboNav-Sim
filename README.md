@@ -86,3 +86,21 @@ obstacle update, replanning cost and terminal status. See
 [dynamic simulation](docs/dynamic.md) for the event format, waiting and limits.
 
 [Actual detour trace](docs/media/dynamic-detour-trace.json) from the example.
+
+## Patch 06 — Partial observability and sensing
+
+```sh
+python -m robonav sensor maps/sensor-discovery.txt --radius 2 --output artifacts/sensor-discovery
+```
+
+The robot knows the endpoint coordinates but initially not the terrain.
+Four cardinal range rays discover cells until a wall or range limit.
+A* plans on an optimistic unknown-as-floor map and replans as discoveries
+arrive. Every movement must enter a sensed passable neighbor. The sample
+reaches the goal in 17 moves, having observed 41 of 60 cells.
+
+![Actual final belief state and travelled route](docs/media/sensor-discovery.png)
+
+[Animated exploration replay (MP4)](docs/media/sensor-discovery.mp4) ·
+[Actual sensor trace](docs/media/sensor-discovery-trace.json) ·
+[Sensor model and reproduction guide](docs/sensor.md).
