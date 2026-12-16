@@ -30,6 +30,12 @@ def main(argv=None):
     gen.add_argument("--blocked", type=float, default=0.25)
     gen.add_argument("--rough", type=float, default=0.2)
     gen.add_argument("--output", required=True)
+    dynamic = commands.add_parser("dynamic", help="Simulate scheduled obstacles and replanning.")
+    dynamic.add_argument("map")
+    dynamic.add_argument("--events", required=True)
+    dynamic.add_argument("--algorithm", choices=("bfs", "dijkstra", "astar"), default="astar")
+    dynamic.add_argument("--max-ticks", type=int, default=256)
+    dynamic.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     if args.command == "generate":
         try:
@@ -48,6 +54,20 @@ def main(argv=None):
         grid = load_map(args.map)
     except InvalidMap as exc:
         parser.error(str(exc))
+    if args.command == "dynamic":
+        from robonav.dynamic import load_events, run_dynamic
+        try:
+            trace = run_dynamic(grid, load_events(args.events), algorithm=args.algorithm,
+                                max_ticks=args.max_ticks)
+            output = Path(args.output)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with output.open("x", encoding="utf-8") as stream:
+                json.dump(trace, stream, indent=2)
+                stream.write("\n")
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps({k: v for k, v in trace.items() if k not in ("records", "map")}, indent=2))
+        return 0 if trace["status"] == "reached_goal" else 1
     if args.command == "connectivity":
         result = connectivity(grid)
         print(json.dumps(result, indent=2))
