@@ -1,8 +1,10 @@
 """Command-line entry point for local simulation."""
 import argparse
 import json
+from pathlib import Path
 from robonav.grid import InvalidMap, load_map
 from robonav.planner import compare, plan
+from robonav.scenario import connectivity, generate
 
 
 def main(argv=None):
@@ -19,11 +21,37 @@ def main(argv=None):
     play.add_argument("map")
     play.add_argument("--algorithm",choices=("bfs","dijkstra","astar"),default="astar")
     play.add_argument("--output",required=True)
+    check = commands.add_parser("connectivity", help="Report reachability in a map.")
+    check.add_argument("map")
+    gen = commands.add_parser("generate", help="Create a seeded connected synthetic map.")
+    gen.add_argument("--height", type=int, default=16)
+    gen.add_argument("--width", type=int, default=24)
+    gen.add_argument("--seed", type=int, required=True)
+    gen.add_argument("--blocked", type=float, default=0.25)
+    gen.add_argument("--rough", type=float, default=0.2)
+    gen.add_argument("--output", required=True)
     args = parser.parse_args(argv)
+    if args.command == "generate":
+        try:
+            grid = generate(args.height, args.width, seed=args.seed,
+                            blocked_fraction=args.blocked, rough_fraction=args.rough)
+            output = Path(args.output)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with output.open("x", encoding="ascii", newline="\n") as stream:
+                stream.write("\n".join(grid.rows) + "\n")
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps({"seed": args.seed, "output": str(output), **grid.summary(),
+                          **connectivity(grid)}, indent=2))
+        return 0
     try:
         grid = load_map(args.map)
     except InvalidMap as exc:
         parser.error(str(exc))
+    if args.command == "connectivity":
+        result = connectivity(grid)
+        print(json.dumps(result, indent=2))
+        return 0 if result["fully_connected"] else 1
     if args.command == "inspect":
         result = grid.summary()
     elif args.command == "compare":
