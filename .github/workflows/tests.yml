@@ -16,6 +16,8 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
       - run: python -m robonav inspect maps/demo.txt
+      - run: python -m robonav generate --seed 42 --output artifacts/generated.txt
+      - run: python -m robonav connectivity artifacts/generated.txt
       - run: python -m robonav simulate maps/demo.txt --algorithm astar --output artifacts/demo
       - uses: actions/upload-artifact@v4
         with:

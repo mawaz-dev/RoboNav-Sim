@@ -54,3 +54,21 @@ frames; it is a discrete simulation, not physical robot footage.
 [Watch the route playback (MP4)](docs/media/demo-route.mp4) ·
 [Full recorded state trace](docs/media/demo-trace.json) ·
 [Demo reproduction instructions](docs/demo.md).
+
+## Patch 04 — Seeded scenario generation
+
+```sh
+python -m robonav generate --seed 42 --height 16 --width 24 --blocked 0.35 --rough 0.20 --output artifacts/seed42.txt
+python -m robonav connectivity artifacts/seed42.txt
+python -m robonav simulate artifacts/seed42.txt --output artifacts/seed42
+```
+
+The generator creates a connected, weighted synthetic map with reproducible
+obstacle and terrain counts. It refuses impossible density requests and
+existing output filenames. Connectivity reports both goal reachability and
+whether every passable cell is accessible (exit 1 if disconnected).
+See [scenario design](docs/scenarios.md) for parameters and limitations.
+
+![Actual playback of the seed 42 generated map](docs/media/seed42-route.png)
+
+[Reproducible example map](maps/seed42.txt) (generated with the command above).
