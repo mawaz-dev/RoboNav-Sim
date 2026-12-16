@@ -72,3 +72,17 @@ See [scenario design](docs/scenarios.md) for parameters and limitations.
 ![Actual playback of the seed 42 generated map](docs/media/seed42-route.png)
 
 [Reproducible example map](maps/seed42.txt) (generated with the command above).
+
+## Patch 05 — Dynamic obstacles and online replanning
+
+```sh
+python -m robonav dynamic maps/dynamic-detour.txt --events scenarios/dynamic-detour.json --output artifacts/dynamic-trace.json
+```
+
+An obstacle appears ahead of the moving robot at tick 1. The planner
+recomputes the route from the current position and takes a five-move detour
+instead of entering the blocked cell. The JSON includes each movement,
+obstacle update, replanning cost and terminal status. See
+[dynamic simulation](docs/dynamic.md) for the event format, waiting and limits.
+
+[Actual detour trace](docs/media/dynamic-detour-trace.json) from the example.

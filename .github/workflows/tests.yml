@@ -19,6 +19,7 @@ jobs:
       - run: python -m robonav generate --seed 42 --output artifacts/generated.txt
       - run: python -m robonav connectivity artifacts/generated.txt
       - run: python -m robonav simulate maps/demo.txt --algorithm astar --output artifacts/demo
+      - run: python -m robonav dynamic maps/dynamic-detour.txt --events scenarios/dynamic-detour.json --output artifacts/demo/dynamic-trace.json
       - uses: actions/upload-artifact@v4
         with:
           name: robonav-simulation

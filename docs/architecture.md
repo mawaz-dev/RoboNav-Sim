@@ -24,3 +24,20 @@ that heuristic is consistent and admissible. Stale priority entries are
 ignored, routes are reconstructed from parent pointers, and costs are
 verified by traversing the route. Expanded counts include the goal.
 Deterministic neighbor order and tie-breaking make results reproducible.
+
+## Dynamic replanning
+
+```mermaid
+flowchart LR
+    Schedule[Scheduled obstacle events] --> Overlay[Temporary obstacle overlay]
+    Grid[Immutable base grid] --> Overlay
+    State[Current robot position] --> Search[Global graph search]
+    Overlay --> Search
+    Search --> Check[Validate next transition]
+    Check --> State
+    Check --> Trace[Per-tick JSON trace]
+```
+
+The overlay retains original terrain for obstacle removal. The runner
+reuses the plan until a scheduled change, replans from the current
+position, and validates each next movement against the updated grid.
