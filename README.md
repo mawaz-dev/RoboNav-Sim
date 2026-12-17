@@ -104,3 +104,20 @@ reaches the goal in 17 moves, having observed 41 of 60 cells.
 [Animated exploration replay (MP4)](docs/media/sensor-discovery.mp4) ·
 [Actual sensor trace](docs/media/sensor-discovery-trace.json) ·
 [Sensor model and reproduction guide](docs/sensor.md).
+
+## Patch 07 — Paired planner benchmarking
+
+```sh
+python -m robonav benchmark --seed 42 --cases 4 --blocked 0.15 0.35 --repeats 3 --output artifacts/benchmark
+```
+
+Every algorithm runs on the same eight generated maps; the report includes
+seed and map hashes, route cost, expanded cells, and median search runtime.
+The sample experiment found A* and Dijkstra equal in weighted cost, while
+A* expanded fewer cells on average. Results apply to these synthetic maps.
+
+![Actual paired benchmark results](docs/media/benchmark-seeds42-45.png)
+
+[CSV results](docs/media/benchmark-seeds42-45.csv) ·
+[Complete experiment JSON](docs/media/benchmark-seeds42-45.json) ·
+[Benchmark methodology](docs/benchmark.md).
