@@ -195,3 +195,16 @@ points share a strict bounded decoder. See [evaluation methodology](docs/robustn
 
 [Watch the real browser walkthrough (MP4)](docs/media/dashboard-walkthrough.mp4)
 — recorded by Playwright during Patch 11's successful CI run.
+
+## Patch 13 — Container deployment
+
+```sh
+docker build -t robonav-sim:local .
+docker run --rm --network none robonav-sim:local plan maps/demo.txt
+docker compose up -d
+```
+
+Open http://127.0.0.1:8765 for the containerized local dashboard; stop it
+with `docker compose down`. CLI and dashboard run as a nonroot user
+with pinned runtime dependencies. See [container deployment guide](docs/container.md)
+for artifact export and reproducible verification.

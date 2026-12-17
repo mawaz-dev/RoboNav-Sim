@@ -1,0 +1,20 @@
+services:
+  dashboard:
+    build: .
+    image: robonav-sim:local
+    command: ["dashboard", "--container-bind"]
+    ports:
+      - "127.0.0.1:8765:8765"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/presets', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

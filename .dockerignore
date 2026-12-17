@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!requirements.txt
+!robonav/
+!robonav/**
+!maps/
+!maps/**
+!scenarios/
+!scenarios/**
+**/__pycache__/
+**/*.pyc
