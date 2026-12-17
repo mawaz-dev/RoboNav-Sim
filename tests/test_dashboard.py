@@ -65,3 +65,28 @@ def test_invalid_requests(local_server,path,headers,data,status):
     with pytest.raises(HTTPError) as exc:
         urlopen(Request(local_server+path, data=data, headers=headers))
     assert exc.value.code == status
+
+
+def test_compare_same_map_and_independent_routes(local_server):
+    req = Request(local_server+"/api/compare", data=b'{"map":"S~~G\\n...."}',
+                  headers={"Content-Type":"application/json"})
+    with urlopen(req) as res:
+        results = json.load(res)
+    assert set(results) == {"bfs", "dijkstra", "astar"}
+    assert {tuple(result["map"]) for result in results.values()} == {("S~~G", "....")}
+    assert results["bfs"]["plan"]["cost"] == 7
+    assert results["dijkstra"]["plan"]["cost"] == results["astar"]["plan"]["cost"] == 5
+    for result in results.values():
+        assert result["states"][-1]["cost_so_far"] == result["plan"]["cost"]
+
+
+def test_compare_validation_and_unreachable(local_server):
+    req = Request(local_server+"/api/compare", data=b'{"map":"S#G"}',
+                  headers={"Content-Type":"application/json"})
+    with urlopen(req) as res:
+        assert all(not r["plan"]["found"] for r in json.load(res).values())
+    req = Request(local_server+"/api/compare", data=b'{"map":"SG","algorithm":"astar"}',
+                  headers={"Content-Type":"application/json"})
+    with pytest.raises(HTTPError) as exc:
+        urlopen(req)
+    assert exc.value.code == 400

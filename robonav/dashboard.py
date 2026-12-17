@@ -39,6 +39,14 @@ def solve(payload):
             "states": [state.to_dict() for state in states]}
 
 
+def compare_planners(payload):
+    """Compute all three planners on exactly the same validated map."""
+    if not isinstance(payload, dict) or set(payload) != {"map"}:
+        raise ValueError("Expected only a map field.")
+    return {algorithm: solve({"map": payload["map"], "algorithm": algorithm})
+            for algorithm in ("bfs", "dijkstra", "astar")}
+
+
 class Handler(BaseHTTPRequestHandler):
     # The dashboard is a local development tool, not a public API.
     def setup(self):
@@ -99,11 +107,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._local():
             return
-        if self.path != "/api/plan":
+        if self.path not in ("/api/plan", "/api/compare"):
             self._json(404, {"error": "Not found."})
             return
         try:
-            result = solve(self._body())
+            payload = self._body()
+            result = solve(payload) if self.path == "/api/plan" else compare_planners(payload)
         except (ValueError, UnicodeError, RecursionError, OSError) as exc:
             self._json(400, {"error": str(exc)})
             return
