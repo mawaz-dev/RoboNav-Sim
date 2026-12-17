@@ -51,6 +51,14 @@ def main(argv=None):
     experiment.add_argument("--rough", type=float, default=0.3)
     experiment.add_argument("--repeats", type=int, default=3)
     experiment.add_argument("--output", required=True)
+    motion = commands.add_parser("motion", help="Plan forward/turn actions with heading constraints.")
+    motion.add_argument("map")
+    motion.add_argument("--heading", choices=("N", "E", "S", "W"), default="E")
+    motion.add_argument("--goal-heading", choices=("N", "E", "S", "W"))
+    motion.add_argument("--turn-cost", type=int, default=2)
+    motion.add_argument("--avoid-rough", action="store_true")
+    motion.add_argument("--algorithm", choices=("astar", "dijkstra"), default="astar")
+    motion.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     if args.command == "benchmark":
         from robonav.benchmark import run_benchmark, export_benchmark
@@ -80,6 +88,20 @@ def main(argv=None):
         grid = load_map(args.map)
     except InvalidMap as exc:
         parser.error(str(exc))
+    if args.command == "motion":
+        from robonav.motion import MotionConfig, plan_motion
+        try:
+            config = MotionConfig(args.heading, args.goal_heading, args.turn_cost, args.avoid_rough)
+            trace = plan_motion(grid, config, algorithm=args.algorithm)
+            output = Path(args.output)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with output.open("x", encoding="utf-8") as stream:
+                json.dump(trace, stream, indent=2)
+                stream.write("\n")
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps({k: v for k, v in trace.items() if k not in ("records", "map")}, indent=2))
+        return 0 if trace["status"] == "reached_goal" else 1
     if args.command == "sensor":
         from robonav.sensor import run_sensor
         from robonav.sensor_render import export_sensor

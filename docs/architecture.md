@@ -67,3 +67,11 @@ A scenario manifest fixes seeds, densities and map content hashes.
 All three planners process every generated grid, with rotated timing order,
 independent transition/cost validation and Dijkstra-relative cost excess.
 The exporter writes paired CSV rows, structured JSON and a measured chart.
+
+## Heading-aware movement
+
+Motion search operates on four cardinal headings per map cell. Forward
+actions use the underlying tile cost; in-place turns use a configurable
+positive penalty. A* uses Manhattan distance without orientation cost.
+The replay validates each primitive and records pose and cumulative cost.
+This planner is intentionally separate from the cell-only experiments.

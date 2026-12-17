@@ -22,6 +22,7 @@ jobs:
       - run: python -m robonav dynamic maps/dynamic-detour.txt --events scenarios/dynamic-detour.json --output artifacts/demo/dynamic-trace.json
       - run: python -m robonav sensor maps/sensor-discovery.txt --radius 2 --output artifacts/demo/sensor
       - run: python -m robonav benchmark --cases 2 --repeats 1 --output artifacts/demo/benchmark
+      - run: python -m robonav motion maps/motion-heading.txt --heading E --goal-heading N --turn-cost 2 --avoid-rough --output artifacts/demo/motion.json
       - uses: actions/upload-artifact@v4
         with:
           name: robonav-simulation
