@@ -10,6 +10,7 @@
 - Patch 07: paired seeded planner benchmark, map provenance, validated weighted optimality, CSV/JSON metrics and measured comparison chart.
 - Patch 08: heading-aware A*/Dijkstra with forward/rotation primitives, configurable turn cost, goal heading and rough-terrain avoidance, validated motion replay.
 - Patch 09: versioned multi-mode experiment manifests, self-contained trace bundles, normalized run/step CSV analysis and deterministic audit with tamper detection.
-- Next: interactive simulation dashboard.
+- Patch 10: loopback-only interactive static navigation dashboard, editable maps, real planner metrics and route visualization, HTTP validation and browser smoke script.
+- Next: scenario replay and comparison controls.
 
 Current scope: validated discrete grid and route planning; no physical robot or physics simulation.

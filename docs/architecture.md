@@ -83,3 +83,10 @@ The runner dispatches the four navigation engines, normalizes run/step
 metrics and records canonical trace digests. The audit re-executes the
 manifest and compares the traces and derived data without trusting the
 stored hashes. CSVs allow spreadsheet and dashboard analysis.
+
+## Local navigation dashboard
+
+A loopback HTTP server serves fixed HTML, CSS and JavaScript assets.
+The browser submits bounded maps and algorithm selections to the Python
+planner; the response includes validated states and route metrics.
+No browser-side approximation of the search algorithm is used.
