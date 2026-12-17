@@ -60,3 +60,10 @@ flowchart LR
 The planner only sees dimensions, endpoints and accumulated tile
 observations. The simulator owns the separate ground truth. Rendering
 reconstructs the observation map from trace deltas so unknown tiles stay hidden.
+
+## Benchmark experiments
+
+A scenario manifest fixes seeds, densities and map content hashes.
+All three planners process every generated grid, with rotated timing order,
+independent transition/cost validation and Dijkstra-relative cost excess.
+The exporter writes paired CSV rows, structured JSON and a measured chart.

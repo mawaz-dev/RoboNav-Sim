@@ -42,7 +42,27 @@ def main(argv=None):
     sensory.add_argument("--max-ticks", type=int, default=256)
     sensory.add_argument("--algorithm", choices=("bfs", "dijkstra", "astar"), default="astar")
     sensory.add_argument("--output", required=True)
+    experiment = commands.add_parser("benchmark", help="Run paired seeded planner experiments.")
+    experiment.add_argument("--height", type=int, default=16)
+    experiment.add_argument("--width", type=int, default=24)
+    experiment.add_argument("--seed", type=int, default=42)
+    experiment.add_argument("--cases", type=int, default=4)
+    experiment.add_argument("--blocked", nargs="+", type=float, default=[0.15, 0.35])
+    experiment.add_argument("--rough", type=float, default=0.3)
+    experiment.add_argument("--repeats", type=int, default=3)
+    experiment.add_argument("--output", required=True)
     args = parser.parse_args(argv)
+    if args.command == "benchmark":
+        from robonav.benchmark import run_benchmark, export_benchmark
+        try:
+            report = run_benchmark(height=args.height, width=args.width, seed=args.seed,
+                                   cases=args.cases, blocked=args.blocked,
+                                   rough=args.rough, repeats=args.repeats)
+            export_benchmark(report, args.output)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(report["summary"], indent=2))
+        return 0
     if args.command == "generate":
         try:
             grid = generate(args.height, args.width, seed=args.seed,
