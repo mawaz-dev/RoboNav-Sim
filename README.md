@@ -208,3 +208,22 @@ Open http://127.0.0.1:8765 for the containerized local dashboard; stop it
 with `docker compose down`. CLI and dashboard run as a nonroot user
 with pinned runtime dependencies. See [container deployment guide](docs/container.md)
 for artifact export and reproducible verification.
+
+## Patch 14 — Controlled navigation research
+
+```sh
+python -m robonav research --output artifacts/research-study
+```
+
+Compare three sensor ranges on the same 12 generated maps against
+full-map Dijkstra. The default experiment produced 36 successful runs;
+the observed map fraction increased with range, while mean successful
+route cost remained above the oracle. The JSON includes every trial,
+map digest and paired summary.
+
+![Measured paired sensor-range comparison](docs/media/research-sensor-study.png)
+
+[Research methodology, results and annotated walkthrough](docs/research.md) ·
+[Study CSV](docs/media/research-sensor-study.csv) ·
+[Actual simulation replay (MP4)](docs/media/research-sensor-walkthrough.mp4) ·
+[Actual Docker verification record](docs/media/container-verification.json).

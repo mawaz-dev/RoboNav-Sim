@@ -1,0 +1,11 @@
+{
+  "nonroot_uid": 10001,
+  "read_only_cli": true,
+  "network_disabled_cli": true,
+  "dashboard_published_on": "127.0.0.1:8765",
+  "demo_steps": 25,
+  "demo_cost": 25,
+  "dashboard_weighted_cost": 5,
+  "media_verified": true,
+  "status": "passed"
+}

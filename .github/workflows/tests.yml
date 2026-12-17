@@ -25,6 +25,7 @@ jobs:
       - run: python -m robonav motion maps/motion-heading.txt --heading E --goal-heading N --turn-cost 2 --avoid-rough --output artifacts/demo/motion.json
       - run: python -m robonav experiment scenarios/experiment.json --output artifacts/demo/experiment
       - run: python -m robonav audit artifacts/demo/experiment/experiment.json
+      - run: python -m robonav research --output artifacts/demo/research
       - run: node --check robonav/web/app.js
       - run: pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
