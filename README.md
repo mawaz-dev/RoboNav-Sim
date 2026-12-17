@@ -151,3 +151,14 @@ and checks the traces, summaries and step rows.
 [Run metrics CSV](docs/media/experiment-runs.csv) ·
 [Step records CSV](docs/media/experiment-steps.csv) ·
 [Experiment schema and analysis guide](docs/experiment.md).
+
+## Patch 10 — Interactive navigation dashboard
+
+```sh
+python -m robonav dashboard
+```
+
+Open http://127.0.0.1:8765 in your browser. Select a scenario or paste
+your own ASCII map, choose a planner and run. The dashboard displays the
+validated route, step count, terrain cost and expanded cells. Use
+Ctrl+C in the terminal to stop the server. See [dashboard guide](docs/dashboard.md).

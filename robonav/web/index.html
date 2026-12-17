@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboNav-Sim | Navigation Lab</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="brandmark">R</span><div><strong>RoboNav<span>-Sim</span></strong><small>Navigation research simulator</small></div></div><span class="local"><i></i> Local simulation</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">ROBOTICS / PATH PLANNING</p><h1>Navigation lab</h1><p>Configure a grid, run a planner and inspect its route.</p></div><span class="tag">Static grid · 4-direction movement</span></section>
+<div class="workspace">
+<aside class="panel config">
+<h2>Scenario setup</h2>
+<label for="preset">Scenario</label><select id="preset"><option>Loading…</option></select>
+<label for="algorithm">Planner</label><select id="algorithm"><option value="astar">A* search</option><option value="dijkstra">Dijkstra</option><option value="bfs">Breadth-first search</option></select>
+<label for="map">Grid map <small>Max 32 × 32</small></label>
+<textarea id="map" rows="12" spellcheck="false" aria-describedby="map-help"></textarea>
+<p class="hint" id="map-help">S start · G goal · # wall · . floor · ~ rough</p>
+<button id="run" class="primary" type="button">Run planner <span>→</span></button>
+<p id="error" class="error" role="alert" hidden></p>
+</aside>
+<section class="right">
+<div class="metrics" aria-label="Planning metrics">
+<div class="panel metric"><span>Route status</span><strong id="status">—</strong></div>
+<div class="panel metric"><span>Route steps</span><strong id="steps">—</strong></div>
+<div class="panel metric"><span>Terrain cost</span><strong id="cost">—</strong></div>
+<div class="panel metric"><span>Expanded cells</span><strong id="expanded">—</strong></div>
+</div>
+<section class="panel visual">
+<div class="panel-head"><div><h2>Route visualization</h2><p id="grid-info">Waiting for scenario</p></div><span id="planner-label" class="tag">—</span></div>
+<div class="canvas-wrap"><canvas id="grid" width="720" height="420" role="img" aria-label="Map and planned route"></canvas><div id="empty" hidden>No result to display.</div></div>
+<div class="legend"><span><i class="start"></i> Start</span><span><i class="goal"></i> Goal</span><span><i class="wall"></i> Wall</span><span><i class="floor"></i> Floor</span><span><i class="rough"></i> Rough</span><span><i class="route"></i> Route</span></div>
+<p class="notice" id="route-summary" aria-live="polite">Select a planner to compute a route.</p>
+</section>
+</section>
+</div>
+<footer>Discrete synthetic environments · No physical robot control</footer>
+</main></body></html>

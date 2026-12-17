@@ -64,7 +64,16 @@ def main(argv=None):
     exp.add_argument("--output", required=True)
     audit = commands.add_parser("audit", help="Replay and check an experiment bundle.")
     audit.add_argument("bundle")
+    dashboard = commands.add_parser("dashboard", help="Launch the local browser-based navigation lab.")
+    dashboard.add_argument("--port", type=int, default=8765)
     args = parser.parse_args(argv)
+    if args.command == "dashboard":
+        from robonav.dashboard import serve
+        try:
+            serve(args.port)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        return 0
     if args.command in ("experiment", "audit"):
         from robonav.experiment import load_json, run_experiment, export_experiment, audit_experiment
         try:
