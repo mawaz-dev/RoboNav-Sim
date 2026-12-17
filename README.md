@@ -227,3 +227,23 @@ map digest and paired summary.
 [Study CSV](docs/media/research-sensor-study.csv) ·
 [Actual simulation replay (MP4)](docs/media/research-sensor-walkthrough.mp4) ·
 [Actual Docker verification record](docs/media/container-verification.json).
+
+## Patch 15 — Version 1.0.0 and verified source distribution
+
+```sh
+python -m robonav --version
+python -m pytest -q
+python -m scripts.release build --output artifacts/release
+```
+
+For a source archive, verification, fresh setup, expected outputs and
+limitations, see the [1.0.0 release guide](docs/releases/v1.0.0.md).
+The GitHub Actions source-release artifact contains the complete committed
+source and documentation, SHA-256 checksum and per-file manifest.
+The release workflow checks the archived code by extracting it, running
+the complete test suite and representative CLI commands, and decoding
+or parsing the committed media. The latest workflow is available under
+[Actions](https://github.com/mawaz-dev/RoboNav-Sim/actions).
+
+Portfolio milestone 15/15; the scope remains exclusively synthetic
+robot navigation and research.

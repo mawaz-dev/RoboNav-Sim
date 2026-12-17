@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from robonav import __version__
 from robonav.grid import InvalidMap, load_map
 from robonav.planner import compare, plan
 from robonav.scenario import connectivity, generate
@@ -9,6 +10,7 @@ from robonav.scenario import connectivity, generate
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"RoboNav-Sim {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     inspect = commands.add_parser("inspect", help="Validate and summarize a map.")
     inspect.add_argument("map")
