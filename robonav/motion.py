@@ -32,8 +32,10 @@ class MotionConfig:
 
 def transition(grid: Grid, pose: Pose, action: str, config: MotionConfig) -> tuple[Pose, int]:
     """Apply a single motion primitive and return the new pose and cost."""
+    if type(pose) is not tuple or len(pose) != 3 or any(type(v) is not int for v in pose):
+        raise ValueError("Invalid pose.")
     r, c, heading = pose
-    if not grid.passable((r, c)) or type(heading) is not int or not 0 <= heading < 4:
+    if not grid.passable((r, c)) or not 0 <= heading < 4:
         raise ValueError("Invalid pose.")
     if config.avoid_rough and grid.rows[r][c] == "~":
         raise ValueError("Pose occupies forbidden rough terrain.")

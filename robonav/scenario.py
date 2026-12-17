@@ -39,7 +39,7 @@ def generate(height: int, width: int, *, seed: int, blocked_fraction: float = 0.
     if type(seed) is not int:
         raise ValueError("Seed must be an integer.")
     for name, value in (("blocked", blocked_fraction), ("rough", rough_fraction)):
-        if type(value) not in (int, float) or not isfinite(value) or not 0 <= value <= 1:
+        if type(value) not in (int, float) or not 0 <= value <= 1 or not isfinite(value):
             raise ValueError(f"{name} fraction must be finite and in [0, 1].")
     floor_count = height * width - round(height * width * blocked_fraction)
     if floor_count < height + width - 1:

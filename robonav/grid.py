@@ -51,6 +51,8 @@ class Grid:
         return next((r, c) for r, row in enumerate(self.rows) for c, value in enumerate(row) if value == tile)
 
     def contains(self, cell: Cell) -> bool:
+        if type(cell) is not tuple or len(cell) != 2 or any(type(v) is not int for v in cell):
+            return False
         r, c = cell
         return 0 <= r < self.height and 0 <= c < self.width
 

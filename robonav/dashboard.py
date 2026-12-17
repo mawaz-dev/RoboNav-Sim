@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from robonav.grid import parse_map, load_map
+from robonav.jsonio import decode_json
 from robonav.planner import plan
 from robonav.simulation import simulate
 
@@ -71,11 +72,11 @@ class Handler(BaseHTTPRequestHandler):
         port = self.server.server_address[1]
         hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
         host = self.headers.get("Host")
-        if host not in hosts:
+        if len(self.headers.get_all("Host", [])) != 1 or host not in hosts:
             self._json(403, {"error": "Only local loopback hosts are accepted."})
             return False
         origin = self.headers.get("Origin")
-        if origin is not None and origin != "http://" + host:
+        if len(self.headers.get_all("Origin", [])) > 1 or (origin is not None and origin != "http://" + host):
             self._json(403, {"error": "Cross-origin requests are not accepted."})
             return False
         return True
@@ -96,13 +97,16 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("Transfer encoding is not supported.")
         if self.headers.get_content_type() != "application/json":
             raise ValueError("Content-Type must be application/json.")
-        size = int(self.headers.get("Content-Length", "-1"))
+        lengths = self.headers.get_all("Content-Length", [])
+        if len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdecimal():
+            raise ValueError("Expected one valid Content-Length header.")
+        size = int(lengths[0])
         if not 1 <= size <= MAX_BODY:
             raise ValueError("Request exceeds the size limit or is empty.")
         raw = self.rfile.read(size)
         if len(raw) != size:
             raise ValueError("Incomplete request.")
-        return json.loads(raw.decode("utf-8"))
+        return decode_json(raw, max_bytes=MAX_BODY)
 
     def do_POST(self):
         if not self._local():

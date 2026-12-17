@@ -47,3 +47,20 @@ results, scrubbing, automatic playback, route selection and error states.
 In the successful CI artifact it captures actual dashboard PNGs and a
 WebM recording via Playwright's real browser video capture. The committed
 initial dashboard screenshot is from Patch 10's CI, not a mockup.
+
+## Verified media
+
+[Actual replay / comparison screenshot](media/dashboard-comparison.png)
+and [browser walkthrough](media/dashboard-walkthrough.mp4) were captured
+by the live Chromium smoke test in
+[Patch 11 CI](https://github.com/mawaz-dev/RoboNav-Sim/actions/runs/49966202031).
+The video is a compressed H.264 conversion of the original browser
+WebM recording, using:
+
+```sh
+ffmpeg -i artifacts/dashboard/dashboard-walkthrough.webm -vf 'fps=12,scale=720:-2' -c:v libx264 -preset slow -crf 32 -pix_fmt yuv420p -movflags +faststart artifacts/dashboard/dashboard-walkthrough.mp4
+```
+
+The six-second recording shows the actual route playback and result
+comparison. The source screenshot and video contain synthetic maps
+only, not a simulated UI mockup or physical robot footage.

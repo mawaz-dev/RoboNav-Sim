@@ -12,6 +12,7 @@
 - Patch 09: versioned multi-mode experiment manifests, self-contained trace bundles, normalized run/step CSV analysis and deterministic audit with tamper detection.
 - Patch 10: loopback-only interactive static navigation dashboard, editable maps, real planner metrics and route visualization, HTTP validation and browser smoke script.
 - Patch 11: same-map planner comparison, route selection, replay timeline/transport/speed, cumulative state cost and browser walkthrough capture; genuine Patch 10 screenshot.
-- Next: robustness and property-based evaluation.
+- Patch 12: Hypothesis generated-case invariants across all navigation modes, strict shared JSON and coordinate validation, regression tests, verified dashboard comparison screenshot and browser MP4.
+- Next: reproducible container deployment.
 
 Current scope: validated discrete grid and route planning; no physical robot or physics simulation.
