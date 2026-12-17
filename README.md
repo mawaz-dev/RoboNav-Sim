@@ -162,3 +162,18 @@ Open http://127.0.0.1:8765 in your browser. Select a scenario or paste
 your own ASCII map, choose a planner and run. The dashboard displays the
 validated route, step count, terrain cost and expanded cells. Use
 Ctrl+C in the terminal to stop the server. See [dashboard guide](docs/dashboard.md).
+
+## Patch 11 — Replay and compare planners
+
+In the local dashboard, use the playback timeline, previous/next buttons
+and play/pause to inspect validated moves and cumulative terrain cost.
+Compare all planners computes BFS, Dijkstra and A* on the exact same
+map; select any result to replay its route. Editing the scenario resets
+stale results.
+
+![Actual browser screenshot from the initial dashboard](docs/media/dashboard-static.png)
+
+The image was captured in the successful Patch 10 Chromium CI run; the
+current dashboard adds replay and comparison controls. See the
+[dashboard guide](docs/dashboard.md) for the reproducible browser smoke
+test and walkthrough recording.

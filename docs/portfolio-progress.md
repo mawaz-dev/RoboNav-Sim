@@ -11,6 +11,7 @@
 - Patch 08: heading-aware A*/Dijkstra with forward/rotation primitives, configurable turn cost, goal heading and rough-terrain avoidance, validated motion replay.
 - Patch 09: versioned multi-mode experiment manifests, self-contained trace bundles, normalized run/step CSV analysis and deterministic audit with tamper detection.
 - Patch 10: loopback-only interactive static navigation dashboard, editable maps, real planner metrics and route visualization, HTTP validation and browser smoke script.
-- Next: scenario replay and comparison controls.
+- Patch 11: same-map planner comparison, route selection, replay timeline/transport/speed, cumulative state cost and browser walkthrough capture; genuine Patch 10 screenshot.
+- Next: robustness and property-based evaluation.
 
 Current scope: validated discrete grid and route planning; no physical robot or physics simulation.

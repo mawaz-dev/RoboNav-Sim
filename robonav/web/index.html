@@ -18,6 +18,7 @@
 <textarea id="map" rows="12" spellcheck="false" aria-describedby="map-help"></textarea>
 <p class="hint" id="map-help">S start · G goal · # wall · . floor · ~ rough</p>
 <button id="run" class="primary" type="button">Run planner <span>→</span></button>
+<button id="compare" class="secondary" type="button">Compare all planners</button>
 <p id="error" class="error" role="alert" hidden></p>
 </aside>
 <section class="right">
@@ -30,9 +31,15 @@
 <section class="panel visual">
 <div class="panel-head"><div><h2>Route visualization</h2><p id="grid-info">Waiting for scenario</p></div><span id="planner-label" class="tag">—</span></div>
 <div class="canvas-wrap"><canvas id="grid" width="720" height="420" role="img" aria-label="Map and planned route"></canvas><div id="empty" hidden>No result to display.</div></div>
+<div id="playback" class="playback" hidden>
+<div class="transport"><button id="previous" type="button" aria-label="Previous step">←</button><button id="play" type="button">Play</button><button id="next" type="button" aria-label="Next step">→</button><label for="timeline" id="step-label">Step 0 / 0</label><span id="step-cost">Cost 0</span></div>
+<input type="range" id="timeline" min="0" max="0" value="0" aria-label="Replay step">
+<label for="speed" class="speed">Playback speed <select id="speed"><option value="550">Slow</option><option value="220" selected>Normal</option><option value="100">Fast</option></select></label>
+</div>
 <div class="legend"><span><i class="start"></i> Start</span><span><i class="goal"></i> Goal</span><span><i class="wall"></i> Wall</span><span><i class="floor"></i> Floor</span><span><i class="rough"></i> Rough</span><span><i class="route"></i> Route</span></div>
 <p class="notice" id="route-summary" aria-live="polite">Select a planner to compute a route.</p>
 </section>
+<section class="panel comparison" id="comparison" hidden><div class="panel-head"><div><h2>Planner comparison</h2><p>Same scenario, independently computed routes</p></div></div><div class="table-wrap"><table><thead><tr><th>Planner</th><th>Status</th><th>Steps</th><th>Cost</th><th>Expanded</th><th>Route</th></tr></thead><tbody id="comparison-rows"></tbody></table></div></section>
 </section>
 </div>
 <footer>Discrete synthetic environments · No physical robot control</footer>

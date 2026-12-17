@@ -90,3 +90,10 @@ A loopback HTTP server serves fixed HTML, CSS and JavaScript assets.
 The browser submits bounded maps and algorithm selections to the Python
 planner; the response includes validated states and route metrics.
 No browser-side approximation of the search algorithm is used.
+
+## Replay and paired comparison
+
+The comparison API runs each algorithm on the same validated input.
+The browser stores the selected returned trace, controls only its
+display index, and renders the planned path and actual traveled prefix.
+Input edits clear comparison and playback state to avoid stale displays.

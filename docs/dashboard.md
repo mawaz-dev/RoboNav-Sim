@@ -29,3 +29,21 @@ a local research dashboard: it is not authenticated, hardened or
 supported as a public internet service. Stop with Ctrl+C. The dashboard
 currently handles static maps only; dynamic/partial/heading modes
 remain available through their respective CLI commands.
+
+## Scenario comparison and route replay
+
+Click **Compare all planners** to run all three on the same current map.
+The comparison table exposes status, steps, terrain cost and expanded
+cells. Click View to choose a route. The selected result uses the full
+validated server-side trace, not a browser-generated simulation. Drag
+the timeline or step using the arrow buttons. Play restarts at step zero
+if the route is already complete; speed affects visual playback only.
+An unreachable route has no playback controls. The full expected route
+is faint and the traveled prefix is teal. Editing any map/planner input
+clears prior results and stops playback.
+
+The browser smoke script now verifies both single and paired planner
+results, scrubbing, automatic playback, route selection and error states.
+In the successful CI artifact it captures actual dashboard PNGs and a
+WebM recording via Playwright's real browser video capture. The committed
+initial dashboard screenshot is from Patch 10's CI, not a mockup.
