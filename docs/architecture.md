@@ -97,3 +97,10 @@ The comparison API runs each algorithm on the same validated input.
 The browser stores the selected returned trace, controls only its
 display index, and renders the planned path and actual traveled prefix.
 Input edits clear comparison and playback state to avoid stale displays.
+
+## Robust input boundaries and invariant testing
+
+Dynamic schedules, experiment files and dashboard requests use a shared
+strict bounded JSON decoder. Grid and pose validation reject non-integer
+coordinates. Property-based checks cover reference costs, reachable
+scenarios, trace consistency, collision avoidance and reproducibility.

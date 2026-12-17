@@ -7,6 +7,7 @@ import re
 
 from robonav.dynamic import ObstacleEvent, run_dynamic
 from robonav.grid import Grid
+from robonav.jsonio import decode_json
 from robonav.motion import MotionConfig, plan_motion
 from robonav.planner import plan
 from robonav.sensor import run_sensor
@@ -32,15 +33,6 @@ def digest(value) -> str:
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
-def _unique_pairs(pairs):
-    unique = {}
-    for key, value in pairs:
-        if key in unique:
-            raise ValueError("Duplicate JSON key.")
-        unique[key] = value
-    return unique
-
-
 def load_json(path, *, bundle=False):
     limit = MAX_BUNDLE_BYTES if bundle else MAX_MANIFEST_BYTES
     try:
@@ -48,8 +40,8 @@ def load_json(path, *, bundle=False):
             raw = stream.read(limit+1)
         if len(raw) > limit:
             raise ValueError("Experiment input exceeds size limit.")
-        return json.loads(raw, object_pairs_hook=_unique_pairs)
-    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        return decode_json(raw, max_bytes=limit)
+    except OSError as exc:
         raise ValueError("Cannot read experiment JSON.") from exc
 
 

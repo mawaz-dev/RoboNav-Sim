@@ -1,9 +1,9 @@
 """Bounded dynamic obstacle simulation with event-driven global replanning."""
 from dataclasses import dataclass
-import json
 from pathlib import Path
 
 from robonav.grid import Cell, Grid
+from robonav.jsonio import decode_json
 from robonav.planner import Algorithm, plan
 
 MAX_TICKS = 4096
@@ -28,8 +28,8 @@ def load_events(path: str | Path) -> tuple[ObstacleEvent, ...]:
             raw = stream.read(MAX_EVENT_BYTES + 1)
         if len(raw) > MAX_EVENT_BYTES:
             raise ValueError("Event file exceeds the byte limit.")
-        items = json.loads(raw)
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        items = decode_json(raw, max_bytes=MAX_EVENT_BYTES)
+    except OSError as exc:
         raise ValueError("Cannot read obstacle event JSON.") from exc
     if not isinstance(items, list) or len(items) > MAX_EVENTS:
         raise ValueError("Expected an event list with at most 128 entries.")

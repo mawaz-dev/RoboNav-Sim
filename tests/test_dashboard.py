@@ -90,3 +90,13 @@ def test_compare_validation_and_unreachable(local_server):
     with pytest.raises(HTTPError) as exc:
         urlopen(req)
     assert exc.value.code == 400
+
+
+@pytest.mark.parametrize("raw", [b'{"map":"SG","map":"S#G","algorithm":"astar"}',
+                                b'{"map":"SG","algorithm":NaN}',
+                                b'{"map":"SG","algorithm":1e309}'])
+def test_ambiguous_and_nonfinite_http_input(local_server, raw):
+    req = Request(local_server+"/api/plan",data=raw,headers={"Content-Type":"application/json"})
+    with pytest.raises(HTTPError) as exc:
+        urlopen(req)
+    assert exc.value.code == 400

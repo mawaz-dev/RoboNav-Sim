@@ -177,3 +177,21 @@ The image was captured in the successful Patch 10 Chromium CI run; the
 current dashboard adds replay and comparison controls. See the
 [dashboard guide](docs/dashboard.md) for the reproducible browser smoke
 test and walkthrough recording.
+
+## Patch 12 — Robustness and property-based evaluation
+
+```sh
+pip install -r requirements-dev.txt
+python -m pytest -q
+python -m pytest tests/test_properties.py --hypothesis-show-statistics
+```
+
+The test suite includes reproducible generated cases, an independent
+weighted-search reference, dynamic collision and sensor invariants,
+pose-search checks and experiment tamper detection. All JSON entry
+points share a strict bounded decoder. See [evaluation methodology](docs/robustness.md).
+
+![Actual route replay and paired comparison](docs/media/dashboard-comparison.png)
+
+[Watch the real browser walkthrough (MP4)](docs/media/dashboard-walkthrough.mp4)
+— recorded by Playwright during Patch 11's successful CI run.
