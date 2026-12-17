@@ -39,3 +39,17 @@ jobs:
           name: robonav-simulation
           path: artifacts/demo/
           if-no-files-found: error
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: bash scripts/container_smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robonav-container
+          path: artifacts/container/
+          if-no-files-found: error

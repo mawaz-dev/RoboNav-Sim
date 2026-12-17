@@ -66,11 +66,12 @@ def main(argv=None):
     audit.add_argument("bundle")
     dashboard = commands.add_parser("dashboard", help="Launch the local browser-based navigation lab.")
     dashboard.add_argument("--port", type=int, default=8765)
+    dashboard.add_argument("--container-bind", action="store_true", help="Bind inside a container; publish only on host loopback.")
     args = parser.parse_args(argv)
     if args.command == "dashboard":
         from robonav.dashboard import serve
         try:
-            serve(args.port)
+            serve(args.port, container_bind=args.container_bind)
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
         return 0

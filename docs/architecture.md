@@ -104,3 +104,10 @@ Dynamic schedules, experiment files and dashboard requests use a shared
 strict bounded JSON decoder. Grid and pose validation reject non-integer
 coordinates. Property-based checks cover reference costs, reachable
 scenarios, trace consistency, collision avoidance and reproducibility.
+
+## Container runtime
+
+The image contains runtime code, preset maps and scenario manifests, not
+development tools. Its default entry point is the CLI. Compose opts into
+container network binding, but publishes the service only on host
+127.0.0.1 with read-only filesystem and dropped capabilities.

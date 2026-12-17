@@ -1,4 +1,4 @@
-"""Loopback-only dashboard serving a bounded static planner API."""
+"""Local dashboard serving a bounded static planner API."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -123,14 +123,20 @@ class Handler(BaseHTTPRequestHandler):
         self._json(200, result)
 
 
-def make_server(port=8765):
+def make_server(port=8765, *, container_bind=False):
     if type(port) is not int or not 0 <= port <= 65535:
         raise ValueError("Port must be an integer in 0–65535.")
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    if type(container_bind) is not bool:
+        raise ValueError("Container binding must be boolean.")
+    # Explicit opt-in for Docker bridge networking. Publish only onto the
+    # host loopback interface; the strict HTTP Host/Origin policy remains.
+    return ThreadingHTTPServer(("0.0.0.0" if container_bind else "127.0.0.1", port), Handler)
 
 
-def serve(port=8765):
-    with make_server(port) as server:
+def serve(port=8765, *, container_bind=False):
+    with make_server(port, container_bind=container_bind) as server:
+        if container_bind:
+            print("Container mode: publish the port only to host 127.0.0.1.", flush=True)
         print(f"RoboNav dashboard: http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()

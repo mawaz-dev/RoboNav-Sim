@@ -100,3 +100,13 @@ def test_ambiguous_and_nonfinite_http_input(local_server, raw):
     with pytest.raises(HTTPError) as exc:
         urlopen(req)
     assert exc.value.code == 400
+
+
+def test_container_binding_is_explicit_and_preserves_host_policy():
+    from robonav.dashboard import make_server
+    with make_server(0) as server:
+        assert server.server_address[0] == "127.0.0.1"
+    with make_server(0, container_bind=True) as server:
+        assert server.server_address[0] == "0.0.0.0"
+    with pytest.raises(ValueError):
+        make_server(0, container_bind="true")

@@ -13,6 +13,7 @@
 - Patch 10: loopback-only interactive static navigation dashboard, editable maps, real planner metrics and route visualization, HTTP validation and browser smoke script.
 - Patch 11: same-map planner comparison, route selection, replay timeline/transport/speed, cumulative state cost and browser walkthrough capture; genuine Patch 10 screenshot.
 - Patch 12: Hypothesis generated-case invariants across all navigation modes, strict shared JSON and coordinate validation, regression tests, verified dashboard comparison screenshot and browser MP4.
-- Next: reproducible container deployment.
+- Patch 13: version-pinned nonroot container image, isolated read-only CLI with artifact export, loopback-published Compose dashboard and actual Docker build/run CI verification.
+- Next: research experiments and annotated walkthrough.
 
 Current scope: validated discrete grid and route planning; no physical robot or physics simulation.
