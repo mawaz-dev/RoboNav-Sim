@@ -54,3 +54,37 @@ jobs:
           name: robonav-container
           path: artifacts/container/
           if-no-files-found: error
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-dev.txt
+      - run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - run: |
+          python -m scripts.release build --output artifacts/release
+          python -m scripts.release build --output artifacts/release-repeat
+          cmp artifacts/release/robonav-sim-v1.0.0.zip artifacts/release-repeat/robonav-sim-v1.0.0.zip
+          python -m scripts.release verify artifacts/release/robonav-sim-v1.0.0.zip --checksum artifacts/release/robonav-sim-v1.0.0.zip.sha256 --expected-commit "$(git rev-parse HEAD)" --extract artifacts/extracted
+      - working-directory: artifacts/extracted
+        run: |
+          python -m robonav --version
+          python -m pytest -q
+          python -m robonav inspect maps/demo.txt
+          python -m robonav simulate maps/demo.txt --algorithm astar --output artifacts/demo
+          python -m robonav experiment scenarios/experiment.json --output artifacts/experiment
+          python -m robonav audit artifacts/experiment/experiment.json
+          python -m robonav research --output artifacts/research
+          python -m scripts.audit_documentation | tee ../release/documentation-audit.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robonav-source-release
+          path: artifacts/release/
+          if-no-files-found: error

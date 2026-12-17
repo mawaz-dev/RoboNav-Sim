@@ -121,3 +121,13 @@ The exporter records map digests, per-trial metrics, paired successful
 cost deltas and all-run coverage, then generates a measured chart and
 replays the first case. Failed routes retain status and coverage but
 have no oracle-relative extra-cost metric.
+
+## Release verification
+
+The release builder reads Git tree and blob objects for the selected
+HEAD commit, not the mutable working tree. A deterministic ZIP packages
+all regular committed files and their modes; a manifest records SHA-256
+digests and commit provenance. The verifier validates archive paths,
+manifest membership and hashes before extracting into a fresh folder.
+CI tests the extracted source independently and audits local guide links
+and documentation media.
