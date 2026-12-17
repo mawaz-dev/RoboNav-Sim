@@ -1,4 +1,4 @@
-# Portfolio progress — Project 03/20: RoboNav-Sim
+# Development progress — RoboNav-Sim
 
 - Patch 01: bounded immutable weighted grid, cardinal movement contract,
   sample map, CLI validation, tests and CI.
@@ -16,6 +16,6 @@
 - Patch 13: version-pinned nonroot container image, isolated read-only CLI with artifact export, loopback-published Compose dashboard and actual Docker build/run CI verification.
 - Patch 14: paired sensor-range research, omniscient weighted oracle, per-map provenance, CSV/JSON metrics, measured chart and actual annotated simulation replay.
 - Patch 15: version 1.0.0, deterministic committed-source archive with SHA-256 manifest, safe verification/extraction, clean-archive tests and documentation/media verification.
-- Milestones: 15/15. Next portfolio project: 04/20 ExplainMed-ML (separate public repository required).
+- Milestones: 15/15 completed.
 
 Current scope: validated discrete grid and route planning; no physical robot or physics simulation.

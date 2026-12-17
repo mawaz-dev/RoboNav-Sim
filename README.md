@@ -4,8 +4,6 @@ An autonomous robot navigation research simulator for reproducible grid-based
 path planning, motion replay, obstacle avoidance and performance evaluation.
 All movement is simulated; no physical robot or hardware control is involved.
 
-Portfolio project 03/20.
-
 ## Patch 01 — Grid world foundation
 
 Requires Python 3.11+. From the repository root:
