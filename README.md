@@ -121,3 +121,15 @@ A* expanded fewer cells on average. Results apply to these synthetic maps.
 [CSV results](docs/media/benchmark-seeds42-45.csv) ·
 [Complete experiment JSON](docs/media/benchmark-seeds42-45.json) ·
 [Benchmark methodology](docs/benchmark.md).
+
+## Patch 08 — Heading-aware robot movement constraints
+
+```sh
+python -m robonav motion maps/motion-heading.txt --heading E --goal-heading N --turn-cost 2 --avoid-rough --output artifacts/motion.json
+```
+
+This separate planner tracks robot heading, permits forward motion and
+90° in-place turns, and optionally excludes rough terrain. The example
+reaches the requested north-facing goal in six forward moves and three
+turns (abstract cost 12). See the [actual trace](docs/media/motion-heading-trace.json)
+and [model documentation](docs/motion.md).
