@@ -59,7 +59,25 @@ def main(argv=None):
     motion.add_argument("--avoid-rough", action="store_true")
     motion.add_argument("--algorithm", choices=("astar", "dijkstra"), default="astar")
     motion.add_argument("--output", required=True)
+    exp = commands.add_parser("experiment", help="Run a versioned multi-mode experiment manifest.")
+    exp.add_argument("manifest")
+    exp.add_argument("--output", required=True)
+    audit = commands.add_parser("audit", help="Replay and check an experiment bundle.")
+    audit.add_argument("bundle")
     args = parser.parse_args(argv)
+    if args.command in ("experiment", "audit"):
+        from robonav.experiment import load_json, run_experiment, export_experiment, audit_experiment
+        try:
+            if args.command == "experiment":
+                bundle = run_experiment(load_json(args.manifest))
+                export_experiment(bundle, args.output)
+                print(json.dumps(bundle["summary"], indent=2))
+                return 0
+            report = audit_experiment(load_json(args.bundle, bundle=True))
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(report, indent=2))
+        return 0 if report["valid"] else 1
     if args.command == "benchmark":
         from robonav.benchmark import run_benchmark, export_benchmark
         try:

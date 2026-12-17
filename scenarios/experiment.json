@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {"id": "static", "mode": "static", "algorithm": "astar",
+     "map": ["S~~G", "...."], "options": {}},
+    {"id": "dynamic", "mode": "dynamic", "algorithm": "astar",
+     "map": ["S..G", "...."], "options": {"events": [{"tick": 1, "cell": [0, 2], "blocked": true}]}},
+    {"id": "sensor", "mode": "sensor", "algorithm": "astar",
+     "map": ["S....#.....G", ".###.#.###..", ".....#......", "...#........", "............"],
+     "options": {"radius": 2}},
+    {"id": "motion", "mode": "motion", "algorithm": "astar",
+     "map": ["S~~~G", "....."], "options": {"heading": "E", "goal_heading": "N",
+                                            "turn_cost": 2, "avoid_rough": true}},
+    {"id": "unreachable", "mode": "static", "algorithm": "astar",
+     "map": ["S#G"], "options": {}}
+  ]
+}

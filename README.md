@@ -133,3 +133,21 @@ This separate planner tracks robot heading, permits forward motion and
 reaches the requested north-facing goal in six forward moves and three
 turns (abstract cost 12). See the [actual trace](docs/media/motion-heading-trace.json)
 and [model documentation](docs/motion.md).
+
+## Patch 09 — Experiment trace export and replay audit
+
+```sh
+python -m robonav experiment scenarios/experiment.json --output artifacts/experiment
+python -m robonav audit artifacts/experiment/experiment.json
+```
+
+The versioned manifest runs five examples (static planning, dynamic
+obstacles, sensing, heading-aware motion, and an unreachable control).
+Exports include the full self-contained trace bundle, per-run CSV metrics,
+and normalized step records. The audit reruns the embedded manifest
+and checks the traces, summaries and step rows.
+
+[Example bundle](docs/media/experiment-example.json) ·
+[Run metrics CSV](docs/media/experiment-runs.csv) ·
+[Step records CSV](docs/media/experiment-steps.csv) ·
+[Experiment schema and analysis guide](docs/experiment.md).

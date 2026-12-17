@@ -75,3 +75,11 @@ actions use the underlying tile cost; in-place turns use a configurable
 positive penalty. A* uses Manhattan distance without orientation cost.
 The replay validates each primitive and records pose and cumulative cost.
 This planner is intentionally separate from the cell-only experiments.
+
+## Unified experiment runs
+
+A bounded, versioned manifest embeds map rows and mode-specific options.
+The runner dispatches the four navigation engines, normalizes run/step
+metrics and records canonical trace digests. The audit re-executes the
+manifest and compares the traces and derived data without trusting the
+stored hashes. CSVs allow spreadsheet and dashboard analysis.
