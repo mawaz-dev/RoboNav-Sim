@@ -67,7 +67,28 @@ def main(argv=None):
     dashboard = commands.add_parser("dashboard", help="Launch the local browser-based navigation lab.")
     dashboard.add_argument("--port", type=int, default=8765)
     dashboard.add_argument("--container-bind", action="store_true", help="Bind inside a container; publish only on host loopback.")
+    study = commands.add_parser("research", help="Run a paired sensor-range research study.")
+    study.add_argument("--height", type=int, default=12)
+    study.add_argument("--width", type=int, default=16)
+    study.add_argument("--seed", type=int, default=2026)
+    study.add_argument("--cases", type=int, default=6)
+    study.add_argument("--blocked", type=float, nargs="+", default=[0.15, 0.35])
+    study.add_argument("--rough", type=float, default=0.3)
+    study.add_argument("--radii", type=int, nargs="+", default=[1, 2, 4])
+    study.add_argument("--max-ticks", type=int, default=256)
+    study.add_argument("--output", required=True)
     args = parser.parse_args(argv)
+    if args.command == "research":
+        from robonav.research import run_study, export_study
+        try:
+            report = run_study(height=args.height, width=args.width, seed=args.seed,
+                               cases=args.cases, blocked=args.blocked, rough=args.rough,
+                               radii=args.radii, max_ticks=args.max_ticks)
+            export_study(report, args.output)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(report["summary"], indent=2))
+        return 0
     if args.command == "dashboard":
         from robonav.dashboard import serve
         try:

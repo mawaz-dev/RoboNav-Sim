@@ -14,6 +14,7 @@
 - Patch 11: same-map planner comparison, route selection, replay timeline/transport/speed, cumulative state cost and browser walkthrough capture; genuine Patch 10 screenshot.
 - Patch 12: Hypothesis generated-case invariants across all navigation modes, strict shared JSON and coordinate validation, regression tests, verified dashboard comparison screenshot and browser MP4.
 - Patch 13: version-pinned nonroot container image, isolated read-only CLI with artifact export, loopback-published Compose dashboard and actual Docker build/run CI verification.
-- Next: research experiments and annotated walkthrough.
+- Patch 14: paired sensor-range research, omniscient weighted oracle, per-map provenance, CSV/JSON metrics, measured chart and actual annotated simulation replay.
+- Next: final validation and source release.
 
 Current scope: validated discrete grid and route planning; no physical robot or physics simulation.

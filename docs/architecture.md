@@ -111,3 +111,13 @@ The image contains runtime code, preset maps and scenario manifests, not
 development tools. Its default entry point is the CLI. Compose opts into
 container network binding, but publishes the service only on host
 127.0.0.1 with read-only filesystem and dropped capabilities.
+
+## Controlled sensor-range research
+
+The study generator holds ground-truth maps and tick horizons fixed
+across sensor ranges. Each trial dispatches the existing sensor engine,
+while independent full-map Dijkstra supplies the cost reference.
+The exporter records map digests, per-trial metrics, paired successful
+cost deltas and all-run coverage, then generates a measured chart and
+replays the first case. Failed routes retain status and coverage but
+have no oracle-relative extra-cost metric.

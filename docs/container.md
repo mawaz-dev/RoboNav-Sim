@@ -55,3 +55,6 @@ starts Compose and checks the actual dashboard API. Repeat with
 `bash scripts/container_smoke.sh` on a Docker-capable machine after
 installing requirements.txt; port 8765 must be available and output is
 written under artifacts/container.
+
+[Actual successful CI verification record](media/container-verification.json)
+from the Patch 13 Docker build and smoke run.

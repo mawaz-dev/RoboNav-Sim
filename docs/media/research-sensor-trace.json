@@ -1,0 +1,1071 @@
+{
+  "status": "reached_goal",
+  "algorithm": "astar",
+  "radius": 1,
+  "map": [
+    "S...~..#########",
+    "~.....####.~####",
+    ".~..~#~.~...#..~",
+    ".....~~...#~#.~~",
+    "......#..~..#...",
+    ".~.~...#~.......",
+    "..~~~..~~...~...",
+    "~~.~.....~..~...",
+    "~.~~.........~.#",
+    "...~...~...~~..~",
+    "..#.#..~.~~....~",
+    ".##~~~..~~.~..~G"
+  ],
+  "start": [
+    0,
+    0
+  ],
+  "goal": [
+    11,
+    15
+  ],
+  "ticks": 32,
+  "moves": 32,
+  "cost": 38,
+  "known_cells": 66,
+  "total_cells": 192,
+  "planning_calls": 29,
+  "expanded_total": 2134,
+  "records": [
+    {
+      "tick": 0,
+      "from": [
+        0,
+        0
+      ],
+      "position": [
+        0,
+        1
+      ],
+      "action": "move",
+      "cost_so_far": 1,
+      "new_observations": [
+        {
+          "cell": [
+            0,
+            0
+          ],
+          "tile": "S"
+        },
+        {
+          "cell": [
+            0,
+            1
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            1,
+            0
+          ],
+          "tile": "~"
+        }
+      ],
+      "known_cells": 3,
+      "replanned": true,
+      "expanded": 181
+    },
+    {
+      "tick": 1,
+      "from": [
+        0,
+        1
+      ],
+      "position": [
+        0,
+        2
+      ],
+      "action": "move",
+      "cost_so_far": 2,
+      "new_observations": [
+        {
+          "cell": [
+            0,
+            2
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 5,
+      "replanned": true,
+      "expanded": 180
+    },
+    {
+      "tick": 2,
+      "from": [
+        0,
+        2
+      ],
+      "position": [
+        0,
+        3
+      ],
+      "action": "move",
+      "cost_so_far": 3,
+      "new_observations": [
+        {
+          "cell": [
+            0,
+            3
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 7,
+      "replanned": true,
+      "expanded": 168
+    },
+    {
+      "tick": 3,
+      "from": [
+        0,
+        3
+      ],
+      "position": [
+        1,
+        3
+      ],
+      "action": "move",
+      "cost_so_far": 4,
+      "new_observations": [
+        {
+          "cell": [
+            0,
+            4
+          ],
+          "tile": "~"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 9,
+      "replanned": true,
+      "expanded": 144
+    },
+    {
+      "tick": 4,
+      "from": [
+        1,
+        3
+      ],
+      "position": [
+        1,
+        4
+      ],
+      "action": "move",
+      "cost_so_far": 5,
+      "new_observations": [
+        {
+          "cell": [
+            1,
+            4
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 11,
+      "replanned": true,
+      "expanded": 143
+    },
+    {
+      "tick": 5,
+      "from": [
+        1,
+        4
+      ],
+      "position": [
+        1,
+        5
+      ],
+      "action": "move",
+      "cost_so_far": 6,
+      "new_observations": [
+        {
+          "cell": [
+            1,
+            5
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            2,
+            4
+          ],
+          "tile": "~"
+        }
+      ],
+      "known_cells": 13,
+      "replanned": true,
+      "expanded": 122
+    },
+    {
+      "tick": 6,
+      "from": [
+        1,
+        5
+      ],
+      "position": [
+        0,
+        5
+      ],
+      "action": "move",
+      "cost_so_far": 7,
+      "new_observations": [
+        {
+          "cell": [
+            0,
+            5
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            1,
+            6
+          ],
+          "tile": "#"
+        },
+        {
+          "cell": [
+            2,
+            5
+          ],
+          "tile": "#"
+        }
+      ],
+      "known_cells": 16,
+      "replanned": true,
+      "expanded": 112
+    },
+    {
+      "tick": 7,
+      "from": [
+        0,
+        5
+      ],
+      "position": [
+        0,
+        6
+      ],
+      "action": "move",
+      "cost_so_far": 8,
+      "new_observations": [
+        {
+          "cell": [
+            0,
+            6
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 17,
+      "replanned": true,
+      "expanded": 111
+    },
+    {
+      "tick": 8,
+      "from": [
+        0,
+        6
+      ],
+      "position": [
+        0,
+        5
+      ],
+      "action": "move",
+      "cost_so_far": 9,
+      "new_observations": [
+        {
+          "cell": [
+            0,
+            7
+          ],
+          "tile": "#"
+        }
+      ],
+      "known_cells": 18,
+      "replanned": true,
+      "expanded": 125
+    },
+    {
+      "tick": 9,
+      "from": [
+        0,
+        5
+      ],
+      "position": [
+        1,
+        5
+      ],
+      "action": "move",
+      "cost_so_far": 10,
+      "new_observations": [],
+      "known_cells": 18,
+      "replanned": false,
+      "expanded": null
+    },
+    {
+      "tick": 10,
+      "from": [
+        1,
+        5
+      ],
+      "position": [
+        1,
+        4
+      ],
+      "action": "move",
+      "cost_so_far": 11,
+      "new_observations": [],
+      "known_cells": 18,
+      "replanned": false,
+      "expanded": null
+    },
+    {
+      "tick": 11,
+      "from": [
+        1,
+        4
+      ],
+      "position": [
+        2,
+        4
+      ],
+      "action": "move",
+      "cost_so_far": 14,
+      "new_observations": [],
+      "known_cells": 18,
+      "replanned": false,
+      "expanded": null
+    },
+    {
+      "tick": 12,
+      "from": [
+        2,
+        4
+      ],
+      "position": [
+        3,
+        4
+      ],
+      "action": "move",
+      "cost_so_far": 15,
+      "new_observations": [
+        {
+          "cell": [
+            3,
+            4
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 19,
+      "replanned": true,
+      "expanded": 109
+    },
+    {
+      "tick": 13,
+      "from": [
+        3,
+        4
+      ],
+      "position": [
+        4,
+        4
+      ],
+      "action": "move",
+      "cost_so_far": 16,
+      "new_observations": [
+        {
+          "cell": [
+            3,
+            3
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            3,
+            5
+          ],
+          "tile": "~"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 22,
+      "replanned": true,
+      "expanded": 97
+    },
+    {
+      "tick": 14,
+      "from": [
+        4,
+        4
+      ],
+      "position": [
+        4,
+        5
+      ],
+      "action": "move",
+      "cost_so_far": 17,
+      "new_observations": [
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            5,
+            4
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 25,
+      "replanned": true,
+      "expanded": 96
+    },
+    {
+      "tick": 15,
+      "from": [
+        4,
+        5
+      ],
+      "position": [
+        5,
+        5
+      ],
+      "action": "move",
+      "cost_so_far": 18,
+      "new_observations": [
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "tile": "#"
+        },
+        {
+          "cell": [
+            5,
+            5
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 27,
+      "replanned": true,
+      "expanded": 78
+    },
+    {
+      "tick": 16,
+      "from": [
+        5,
+        5
+      ],
+      "position": [
+        5,
+        6
+      ],
+      "action": "move",
+      "cost_so_far": 19,
+      "new_observations": [
+        {
+          "cell": [
+            5,
+            6
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 29,
+      "replanned": true,
+      "expanded": 77
+    },
+    {
+      "tick": 17,
+      "from": [
+        5,
+        6
+      ],
+      "position": [
+        6,
+        6
+      ],
+      "action": "move",
+      "cost_so_far": 20,
+      "new_observations": [
+        {
+          "cell": [
+            5,
+            7
+          ],
+          "tile": "#"
+        },
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 31,
+      "replanned": true,
+      "expanded": 61
+    },
+    {
+      "tick": 18,
+      "from": [
+        6,
+        6
+      ],
+      "position": [
+        7,
+        6
+      ],
+      "action": "move",
+      "cost_so_far": 21,
+      "new_observations": [
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "tile": "~"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 33,
+      "replanned": true,
+      "expanded": 51
+    },
+    {
+      "tick": 19,
+      "from": [
+        7,
+        6
+      ],
+      "position": [
+        7,
+        7
+      ],
+      "action": "move",
+      "cost_so_far": 22,
+      "new_observations": [
+        {
+          "cell": [
+            7,
+            5
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            8,
+            6
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 36,
+      "replanned": true,
+      "expanded": 50
+    },
+    {
+      "tick": 20,
+      "from": [
+        7,
+        7
+      ],
+      "position": [
+        7,
+        8
+      ],
+      "action": "move",
+      "cost_so_far": 23,
+      "new_observations": [
+        {
+          "cell": [
+            7,
+            8
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            8,
+            7
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 38,
+      "replanned": true,
+      "expanded": 45
+    },
+    {
+      "tick": 21,
+      "from": [
+        7,
+        8
+      ],
+      "position": [
+        8,
+        8
+      ],
+      "action": "move",
+      "cost_so_far": 24,
+      "new_observations": [
+        {
+          "cell": [
+            6,
+            8
+          ],
+          "tile": "~"
+        },
+        {
+          "cell": [
+            7,
+            9
+          ],
+          "tile": "~"
+        },
+        {
+          "cell": [
+            8,
+            8
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 41,
+      "replanned": true,
+      "expanded": 33
+    },
+    {
+      "tick": 22,
+      "from": [
+        8,
+        8
+      ],
+      "position": [
+        8,
+        9
+      ],
+      "action": "move",
+      "cost_so_far": 25,
+      "new_observations": [
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 43,
+      "replanned": true,
+      "expanded": 32
+    },
+    {
+      "tick": 23,
+      "from": [
+        8,
+        9
+      ],
+      "position": [
+        8,
+        10
+      ],
+      "action": "move",
+      "cost_so_far": 26,
+      "new_observations": [
+        {
+          "cell": [
+            8,
+            10
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            9,
+            9
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 45,
+      "replanned": true,
+      "expanded": 28
+    },
+    {
+      "tick": 24,
+      "from": [
+        8,
+        10
+      ],
+      "position": [
+        8,
+        11
+      ],
+      "action": "move",
+      "cost_so_far": 27,
+      "new_observations": [
+        {
+          "cell": [
+            7,
+            10
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            8,
+            11
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            9,
+            10
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 48,
+      "replanned": true,
+      "expanded": 24
+    },
+    {
+      "tick": 25,
+      "from": [
+        8,
+        11
+      ],
+      "position": [
+        8,
+        12
+      ],
+      "action": "move",
+      "cost_so_far": 28,
+      "new_observations": [
+        {
+          "cell": [
+            7,
+            11
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            8,
+            12
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            9,
+            11
+          ],
+          "tile": "~"
+        }
+      ],
+      "known_cells": 51,
+      "replanned": true,
+      "expanded": 17
+    },
+    {
+      "tick": 26,
+      "from": [
+        8,
+        12
+      ],
+      "position": [
+        8,
+        13
+      ],
+      "action": "move",
+      "cost_so_far": 31,
+      "new_observations": [
+        {
+          "cell": [
+            7,
+            12
+          ],
+          "tile": "~"
+        },
+        {
+          "cell": [
+            8,
+            13
+          ],
+          "tile": "~"
+        },
+        {
+          "cell": [
+            9,
+            12
+          ],
+          "tile": "~"
+        }
+      ],
+      "known_cells": 54,
+      "replanned": true,
+      "expanded": 17
+    },
+    {
+      "tick": 27,
+      "from": [
+        8,
+        13
+      ],
+      "position": [
+        8,
+        14
+      ],
+      "action": "move",
+      "cost_so_far": 32,
+      "new_observations": [
+        {
+          "cell": [
+            7,
+            13
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            8,
+            14
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            9,
+            13
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 57,
+      "replanned": true,
+      "expanded": 12
+    },
+    {
+      "tick": 28,
+      "from": [
+        8,
+        14
+      ],
+      "position": [
+        9,
+        14
+      ],
+      "action": "move",
+      "cost_so_far": 33,
+      "new_observations": [
+        {
+          "cell": [
+            7,
+            14
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            8,
+            15
+          ],
+          "tile": "#"
+        },
+        {
+          "cell": [
+            9,
+            14
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 60,
+      "replanned": true,
+      "expanded": 7
+    },
+    {
+      "tick": 29,
+      "from": [
+        9,
+        14
+      ],
+      "position": [
+        10,
+        14
+      ],
+      "action": "move",
+      "cost_so_far": 34,
+      "new_observations": [
+        {
+          "cell": [
+            9,
+            15
+          ],
+          "tile": "~"
+        },
+        {
+          "cell": [
+            10,
+            14
+          ],
+          "tile": "."
+        }
+      ],
+      "known_cells": 62,
+      "replanned": true,
+      "expanded": 5
+    },
+    {
+      "tick": 30,
+      "from": [
+        10,
+        14
+      ],
+      "position": [
+        10,
+        15
+      ],
+      "action": "move",
+      "cost_so_far": 37,
+      "new_observations": [
+        {
+          "cell": [
+            10,
+            13
+          ],
+          "tile": "."
+        },
+        {
+          "cell": [
+            10,
+            15
+          ],
+          "tile": "~"
+        },
+        {
+          "cell": [
+            11,
+            14
+          ],
+          "tile": "~"
+        }
+      ],
+      "known_cells": 65,
+      "replanned": true,
+      "expanded": 7
+    },
+    {
+      "tick": 31,
+      "from": [
+        10,
+        15
+      ],
+      "position": [
+        11,
+        15
+      ],
+      "action": "move",
+      "cost_so_far": 38,
+      "new_observations": [
+        {
+          "cell": [
+            11,
+            15
+          ],
+          "tile": "G"
+        }
+      ],
+      "known_cells": 66,
+      "replanned": true,
+      "expanded": 2
+    }
+  ]
+}
